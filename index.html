@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Online Book Store</title>
+    <link rel="icon" href="images/OIP.webp">
+    <link rel="icon" href="images/icon.jpg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== HEADER WITH ACCOUNT + ICONS ===== -->
+<header class="main-header">
+    <div class="logo">📚 Online Book Store</div>
+
+    <div class="header-right">
+        <!-- MY ACCOUNT -->
+        <div class="account">
+            <span class="account-btn">👤 My Account ▾</span>
+
+            <div class="account-dropdown">
+                <button class="login-btn">Log in</button>
+                <p class="signup">New to Bookswagon? <span>Sign up</span></p>
+                <hr>
+                <a href="#">Your Account</a>
+                <a href="#">Personal Settings</a>
+                <a href="#">Your Orders</a>
+                <a href="#">Your Wishlist</a>
+                <a href="#">Your Gift Certificate</a>
+                <a href="#">Your Addresses</a>
+                <a href="#">Change Password</a>
+            </div>
+        </div>
+
+        <!-- CART ICON -->
+        <div class="icon-btn" onclick="toggleCart()">
+            🛒 <span id="cart-count">0</span>
+        </div>
+
+        <!-- ORDER ICON -->
+        <div class="icon-btn" onclick="toggleOrders()">📜</div>
+    </div>
+</header>
+
+<!-- ===== MINI CART ===== -->
+<div class="mini-cart" id="mini-cart">
+    <h3>🛒 Cart</h3>
+    <ul id="cart-items"></ul>
+    <p id="total">Total: $0</p>
+    <button onclick="checkout()">Checkout</button>
+</div>
+
+<!-- ===== MINI ORDERS ===== -->
+<div class="mini-orders" id="mini-orders">
+    <h3>📜 Order History</h3>
+    <ul id="order-history"></ul>
+</div>
+
+<!-- ===== TOP BAR ===== -->
+<div class="top-bar">
+    <div class="categories">
+        <button onclick="showCategory('all')">All</button>
+        <button onclick="showCategory('academics')">Academics</button>
+        <button onclick="showCategory('fiction')">Fiction</button>
+        <button onclick="showCategory('nonfiction')">Non Fiction</button>
+        <button onclick="showCategory('children')">Children</button>
+        <button onclick="showCategory('young')">Young Adults</button>
+        <button onclick="showCategory('comics')">Comics</button>
+        <button onclick="showCategory('languages')">Languages</button>
+    </div>
+    <input type="text" id="searchBar" placeholder="Search Books..." onkeyup="searchBooks()">
+</div>
+
+<!-- ===== BOOK LIST ===== -->
+<section class="books" id="book-list">
+
+<!-- ===== ACADEMICS ===== -->
+<div class="book" data-category="academics">
+    <img src="images/java.jpg">
+    <h3>JavaScript Basics</h3>
+    <p>Price: ₹1245</p>
+    <button onclick="addToCart('JavaScript Basics',1245)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="academics">
+    <img src="images/ds.webp">
+    <h3>Data Structures</h3>
+    <p>Price: ₹1826</p>
+    <button onclick="addToCart('Data Structures',1826)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="academics">
+    <img src="images/os.webp">
+    <h3>Operating Systems</h3>
+    <p>Price: ₹1743</p>
+    <button onclick="addToCart('Operating Systems',1743)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="academics">
+    <img src="images/dbms.jpg">
+    <h3>DBMS</h3>
+    <p>Price: ₹1577</p>
+    <button onclick="addToCart('DBMS',1577)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="academics">
+    <img src="images/Computer Networks.webp">
+    <h3>Computer Networks</h3>
+    <p>Price: ₹1909</p>
+    <button onclick="addToCart('Computer Networks',1909)">Add to Cart</button>
+</div>
+
+<!-- ===== FICTION ===== -->
+<div class="book" data-category="fiction">
+    <img src="images/The Lost Island.webp">
+    <h3>The Lost Island</h3>
+    <p>Price: ₹1162</p>
+    <button onclick="addToCart('The Lost Island',1162)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="fiction">
+    <img src="images/silent nyts.jpg">
+    <h3>The Silent Night</h3>
+    <p>Price: ₹1245</p>
+    <button onclick="addToCart('The Silent Night',1245)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="fiction">
+    <img src="images/Dark Secrets.webp">
+    <h3>Dark Secrets</h3>
+    <p>Price: ₹1079</p>
+    <button onclick="addToCart('Dark Secrets',1079)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="fiction">
+    <img src="images/Dream Catcher.webp">
+    <h3>Dream Catcher</h3>
+    <p>Price: ₹1328</p>
+    <button onclick="addToCart('Dream Catcher',1328)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="fiction">
+    <img src="images/The Last Wish.webp">
+    <h3>The Last Wish</h3>
+    <p>Price: ₹1162</p>
+    <button onclick="addToCart('The Last Wish',1162)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="nonfiction">
+    <img src="images/Atomic Habits.webp">
+    <h3>Atomic Habits</h3>
+    <p>Price: ₹1328</p>
+    <button onclick="addToCart('Atomic Habits',1328)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="nonfiction">
+    <img src="images/Think Like a Monk.webp">
+    <h3>Think Like a Monk</h3>
+    <p>Price: ₹1494</p>
+    <button onclick="addToCart('Think Like a Monk',1494)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="nonfiction">
+    <img src="images/Wings of Fire.webp">
+    <h3>Wings of Fire</h3>
+    <p>Price: ₹1245</p>
+    <button onclick="addToCart('Wings of Fire',1245)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="nonfiction">
+    <img src="images/Life Lessons.webp">
+    <h3>Life Lessons</h3>
+    <p>Price: ₹1411</p>
+    <button onclick="addToCart('Life Lessons',1411)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="nonfiction">
+    <img src="images/Power of Mind.webp">
+    <h3>Power of Mind</h3>
+    <p>Price: ₹1577</p>
+    <button onclick="addToCart('Power of Mind',1577)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="children">
+    <img src="images/Fairy Tales.jpg">
+    <h3>Fairy Tales</h3>
+    <p>Price: ₹830</p>
+    <button onclick="addToCart('Fairy Tales',830)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="children">
+    <img src="images/Magic World.webp">
+    <h3>Magic World</h3>
+    <p>Price: ₹913</p>
+    <button onclick="addToCart('Magic World',913)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="children">
+    <img src="images/Animal Stories.webp">
+    <h3>Animal Stories</h3>
+    <p>Price: ₹747</p>
+    <button onclick="addToCart('Animal Stories',747)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="children">
+    <img src="images/Bedtime Tales.jpg">
+    <h3>Bedtime Tales</h3>
+    <p>Price: ₹996</p>
+    <button onclick="addToCart('Bedtime Tales',996)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="children">
+    <img src="images/Colorful World.jpg">
+    <h3>Colorful World</h3>
+    <p>Price: ₹664</p>
+    <button onclick="addToCart('Colorful World',664)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="young">
+    <img src="images/Hidden Truth.webp">
+    <h3>Hidden Truth</h3>
+    <p>Price: ₹1494</p>
+    <button onclick="addToCart('Hidden Truth',1494)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="young">
+    <img src="images/Rise of Hero.jpg">
+    <h3>Rise of Hero</h3>
+    <p>Price: ₹1411</p>
+    <button onclick="addToCart('Rise of Hero',1411)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="young">
+    <img src="images/Broken Dreams.webp">
+    <h3>Broken Dreams</h3>
+    <p>Price: ₹1577</p>
+    <button onclick="addToCart('Broken Dreams',1577)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="young">
+    <img src="images/Future World.webp">
+    <h3>Future World</h3>
+    <p>Price: ₹1328</p>
+    <button onclick="addToCart('Future World',1328)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="young">
+    <img src="images/shadow.jpg">
+    <h3>Shadow City</h3>
+    <p>Price: ₹1245</p>
+    <button onclick="addToCart('Shadow City',1245)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="comics">
+    <img src="images/Spider Hero.webp">
+    <h3>Spider Hero</h3>
+    <p>Price: ₹1245</p>
+    <button onclick="addToCart('Spider Hero',1245)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="comics">
+    <img src="images/Dark Knight.webp">
+    <h3>Dark Knight</h3>
+    <p>Price: ₹1826</p>
+    <button onclick="addToCart('Dark Knight',1826)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="comics">
+    <img src="images/Iron Warrior.jpg">
+    <h3>Iron Warrior</h3>
+    <p>Price: ₹1162</p>
+    <button onclick="addToCart('Iron Warrior',1162)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="comics">
+    <img src="images/Super Squad.webp">
+    <h3>Super Squad</h3>
+    <p>Price: ₹996</p>
+    <button onclick="addToCart('Super Squad',996)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="comics">
+    <img src="images/Galaxy War.webp">
+    <h3>Galaxy War</h3>
+    <p>Price: ₹1494</p>
+    <button onclick="addToCart('Galaxy War',1494)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="languages">
+    <img src="images/Learn English.jpg">
+    <h3>Learn English</h3>
+    <p>Price: ₹1162</p>
+    <button onclick="addToCart('Learn English',1162)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="languages">
+    <img src="images/Spoken Tamil.jpg">
+    <h3>Spoken Tamil</h3>
+    <p>Price: ₹996</p>
+    <button onclick="addToCart('Spoken Tamil',996)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="languages">
+    <img src="images/Hindi Basics.webp">
+    <h3>Hindi Basics</h3>
+    <p>Price: ₹1079</p>
+    <button onclick="addToCart('Hindi Basics',1079)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="languages">
+    <img src="images/French Easy.png">
+    <h3>French Easy</h3>
+    <p>Price: ₹1245</p>
+    <button onclick="addToCart('French Easy',1245)">Add to Cart</button>
+</div>
+
+<div class="book" data-category="languages">
+    <img src="images/Japanese Intro.webp">
+    <h3>Japanese Intro</h3>
+    <p>Price: ₹1494</p>
+    <button onclick="addToCart('Japanese Intro',1494)">Add to Cart</button>
+</div>
+
+
+
+
+ </section> <script src="store.js"></script> </body> </html>
